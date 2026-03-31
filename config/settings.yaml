@@ -1,0 +1,95 @@
+# FETM Strategy — Master Configuration
+
+strategy:
+  name: "FETM"
+  target_vol: 0.15
+  portfolio_target_vol: 0.12
+  max_leverage: 3.0
+  rebalance_frequency: 5
+  rebalance_vol_threshold: 0.20
+  rebalance_signal_threshold_multiplier: 1.5
+
+volatility:
+  ewma:
+    halflife: 60
+    min_history: 60
+  parkinson:
+    window: 20
+  exit_time:
+    corridor_width:
+      equity_index: 0.012
+      energy: 0.020
+      metals: 0.015
+      agriculture: 0.018
+      rates: 0.006
+      currencies: 0.008
+      equity_single: 0.025
+    buffer_size: 30
+    max_no_exit_days: 60
+    bias_correction: true
+  composite:
+    blend_steepness: 5.0
+    max_fet_weight: 0.8
+
+momentum:
+  lookback_days: [21, 63, 252]
+  horizon_weights: [0.25, 0.40, 0.35]
+  scurve_lambda: 0.394
+  signal_normalization_window: 252
+  signal_cap: 5.0
+  min_vol_threshold: 0.02
+
+costs:
+  equity_etf_bps: 5
+  commodity_etf_bps: 10
+  bond_etf_bps: 3
+  currency_etf_bps: 8
+  futures_bps: 2
+  equity_single_bps: 8
+
+backtest:
+  start_date: "1994-01-01"
+  warmup_days: 252
+  in_sample_end: "2014-12-31"
+  walk_forward:
+    initial_window_years: 5
+    refit_frequency_years: 1
+  risk_free_rate: 0.02
+  corridor_width_grid: [0.005, 0.0075, 0.01, 0.015, 0.02, 0.025, 0.03]
+
+output:
+  reports_dir: "output/reports"
+  plots_dir: "output/plots"
+  logs_dir: "output/logs"
+  plot_style: "dark"
+  figure_dpi: 150
+
+crisis_periods:
+  dotcom:
+    start: "2000-03-24"
+    end: "2002-10-09"
+    label: "Dot-com Bust"
+  gfc:
+    start: "2008-09-15"
+    end: "2009-03-09"
+    label: "Global Financial Crisis"
+  flash_crash_2015:
+    start: "2015-08-18"
+    end: "2015-09-30"
+    label: "2015 Flash Crash"
+  q4_2018:
+    start: "2018-10-01"
+    end: "2018-12-31"
+    label: "Q4 2018 Selloff"
+  covid:
+    start: "2020-02-19"
+    end: "2020-03-23"
+    label: "COVID Crash"
+  rate_hike_2022:
+    start: "2022-01-03"
+    end: "2022-12-31"
+    label: "2022 Rate Hiking"
+  tariff_2025:
+    start: "2025-02-01"
+    end: "2025-04-30"
+    label: "2025 Tariff Crisis"

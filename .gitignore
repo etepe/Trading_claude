@@ -1,0 +1,12 @@
+data/raw/
+data/processed/
+output/
+*.pyc
+__pycache__/
+.env
+.venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+notebooks/.ipynb_checkpoints/

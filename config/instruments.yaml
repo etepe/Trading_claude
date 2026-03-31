@@ -1,0 +1,33 @@
+# Instrument universe definitions
+
+phase1:
+  tickers:
+    - ticker: SPY
+      name: "S&P 500 ETF"
+      asset_class: equity_index
+      cost_bps: 5
+      corridor_width_key: equity_index
+
+phase2:
+  tickers:
+    # Equity Indices
+    - { ticker: SPY, name: "S&P 500", asset_class: equity_index, cost_bps: 5 }
+    - { ticker: EFA, name: "MSCI EAFE", asset_class: equity_index, cost_bps: 5 }
+    - { ticker: EEM, name: "MSCI EM", asset_class: equity_index, cost_bps: 5 }
+    - { ticker: EWJ, name: "MSCI Japan", asset_class: equity_index, cost_bps: 5 }
+    # Commodities
+    - { ticker: GLD, name: "Gold", asset_class: commodity, cost_bps: 10 }
+    - { ticker: SLV, name: "Silver", asset_class: commodity, cost_bps: 10 }
+    - { ticker: USO, name: "Crude Oil", asset_class: commodity, cost_bps: 10 }
+    - { ticker: DBA, name: "Agriculture", asset_class: commodity, cost_bps: 10 }
+    - { ticker: DBB, name: "Base Metals", asset_class: commodity, cost_bps: 10 }
+    # Fixed Income
+    - { ticker: TLT, name: "US 20Y+ Treasury", asset_class: rates, cost_bps: 3 }
+    - { ticker: IEF, name: "US 7-10Y Treasury", asset_class: rates, cost_bps: 3 }
+    - { ticker: TIP, name: "TIPS", asset_class: rates, cost_bps: 3 }
+    - { ticker: BWX, name: "Intl Treasury", asset_class: rates, cost_bps: 3 }
+    # Currencies
+    - { ticker: UUP, name: "US Dollar", asset_class: currencies, cost_bps: 8 }
+    - { ticker: FXE, name: "Euro", asset_class: currencies, cost_bps: 8 }
+    - { ticker: FXY, name: "Japanese Yen", asset_class: currencies, cost_bps: 8 }
+    - { ticker: FXA, name: "Australian Dollar", asset_class: currencies, cost_bps: 8 }
